@@ -22,7 +22,7 @@ now= datetime(2026,6,30)
 
 def get_latency_data(start, end):
     try:
-        params_reports = {'apiKey' : settings.opmanager_api_key, 'reportID' : reports[0], 'period' : 'custom', 'viewAs' : 'json',
+        params_reports = {'apiKey' : settings.opmanager_api_key, 'reportID' : reports[0], 'time' : 'custom', 'viewAs' : 'json',
                           'startTime':start, 'endTime':end}
         report_1 = requests.get(URL_REPORTS, params=params_reports, verify=False)
         report_1 = report_1.json()

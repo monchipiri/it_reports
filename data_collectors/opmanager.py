@@ -19,8 +19,8 @@ engine =create_engine(get_engine())
 
 def get_availability_data(start, end):
     try:
-        params_reports = {'apiKey' : settings.opmanager_api_key, 'reportID' : reports[1], 'period' : 'custom', 'viewAs' : 'json',
-                          'startTime':start, 'endTime':end}
+        params_reports = {'apiKey' : settings.opmanager_api_key, 'reportID' : reports[1], 'time' : 'custom', 'viewAs' : 'json',
+                          'startTime':start, 'endTime':end, 'valueType':'MINIMUM'}
         report_1 = requests.get(URL_REPORTS, params=params_reports, verify=False)
         report_1 = report_1.json()
         activos = []
@@ -55,7 +55,7 @@ def get_availability_data(start, end):
 
 def get_latency_data(start, end):
     try:
-        params_reports = {'apiKey' : settings.opmanager_api_key, 'reportID' : reports[0], 'period' : 'custom', 'viewAs' : 'json',
+        params_reports = {'apiKey' : settings.opmanager_api_key, 'reportID' : reports[0], 'time' : 'custom', 'viewAs' : 'json',
                           'startTime':start, 'endTime':end}
         report_1 = requests.get(URL_REPORTS, params=params_reports, verify=False)
         report_1 = report_1.json()
@@ -86,7 +86,7 @@ def get_latency_data(start, end):
 
 def get_inventory_data(start, end):
     try:
-        params_reports = {'apiKey' : settings.opmanager_api_key, 'reportID' : reports[2], 'period' : 'custom', 'viewAs' : 'json',
+        params_reports = {'apiKey' : settings.opmanager_api_key, 'reportID' : reports[2], 'time' : 'custom', 'viewAs' : 'json',
                           'startTime':start, 'endTime':end}
         report_1 = requests.get(URL_REPORTS, params=params_reports, verify=False)
         report_1 = report_1.json()
