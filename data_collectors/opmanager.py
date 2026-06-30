@@ -8,8 +8,8 @@ from datetime import datetime
 URL_REPORTS = 'https://srvnves148.neinver.com/api/json/reports/getReportsData'
 URL_REPORTS_LIST = 'https://srvnves148.neinver.com/api/json/reports/getReportsList'
 params = {'apiKey' : settings.opmanager_api_key, 'isFavouriteNeeded' : False}
-reports = [4812, #Devices_by_response_time
-           4807, #Daily_devices_availability
+reports = [57, #Devices_by_response_time
+           52, #Daily_devices_availability
            5401 #Inventario de equipos por servicio
 ]
 today = datetime.now().date()
@@ -19,7 +19,7 @@ engine =create_engine(get_engine())
 
 def get_availability_data(start, end):
     try:
-        params_reports = {'apiKey' : settings.opmanager_api_key, 'reportID' : reports[1], 'time' : 'custom', 'viewAs' : 'json',
+        params_reports = {'apiKey' : settings.opmanager_api_key, 'reportID' : reports[1], 'period' : 'custom', 'viewAs' : 'json',
                           'startTime':start, 'endTime':end}
         report_1 = requests.get(URL_REPORTS, params=params_reports, verify=False)
         report_1 = report_1.json()
@@ -55,7 +55,7 @@ def get_availability_data(start, end):
 
 def get_latency_data(start, end):
     try:
-        params_reports = {'apiKey' : settings.opmanager_api_key, 'reportID' : reports[0], 'time' : 'custom', 'viewAs' : 'json',
+        params_reports = {'apiKey' : settings.opmanager_api_key, 'reportID' : reports[0], 'period' : 'custom', 'viewAs' : 'json',
                           'startTime':start, 'endTime':end}
         report_1 = requests.get(URL_REPORTS, params=params_reports, verify=False)
         report_1 = report_1.json()
@@ -86,7 +86,7 @@ def get_latency_data(start, end):
 
 def get_inventory_data(start, end):
     try:
-        params_reports = {'apiKey' : settings.opmanager_api_key, 'reportID' : reports[2], 'time' : 'custom', 'viewAs' : 'json',
+        params_reports = {'apiKey' : settings.opmanager_api_key, 'reportID' : reports[2], 'period' : 'custom', 'viewAs' : 'json',
                           'startTime':start, 'endTime':end}
         report_1 = requests.get(URL_REPORTS, params=params_reports, verify=False)
         report_1 = report_1.json()
