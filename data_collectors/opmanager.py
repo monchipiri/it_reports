@@ -8,7 +8,7 @@ from datetime import datetime
 URL_REPORTS = 'https://srvnves148.neinver.com/api/json/reports/getReportsData'
 URL_REPORTS_LIST = 'https://srvnves148.neinver.com/api/json/reports/getReportsList'
 params = {'apiKey' : settings.opmanager_api_key, 'isFavouriteNeeded' : False}
-reports = [57, #Devices_by_response_time
+reports = [4812, #Devices_by_response_time
            52, #Daily_devices_availability
            5401 #Inventario de equipos por servicio
 ]
@@ -68,6 +68,7 @@ def get_latency_data(start, end):
         for col in ["min", "max", "avg"]:
             df[col] = pd.to_numeric(df[col], errors="coerce").astype("Int64")
         df["timestamp"] = pd.to_datetime(df["timestamp"]).dt.date
+        df['date'] = pd.to_datetime(start)
         df.to_sql(
             name="devices_latency",
             schema='it_reports',
@@ -99,6 +100,7 @@ def get_inventory_data(start, end):
             columns={0: 'device', 1: 'ip_address', 2: 'end_user_service', 3: 'environment', 4: 'internal_role',
                      5: 'city', 6: 'country'})
         df["timestamp"] = pd.to_datetime(df["timestamp"]).dt.date
+        df['date'] = pd.to_datetime(start)
         df.to_sql(
             name="devices_inventory",
             schema='it_reports',

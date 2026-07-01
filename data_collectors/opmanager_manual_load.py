@@ -4,20 +4,21 @@ from src.db.postgres import get_engine
 from sqlalchemy import create_engine
 import pandas as pd
 from datetime import datetime, timedelta
+import time
 
 URL_REPORTS = 'https://srvnves148.neinver.com/api/json/reports/getReportsData'
 URL_REPORTS_LIST = 'https://srvnves148.neinver.com/api/json/reports/getReportsList'
 params = {'apiKey' : settings.opmanager_api_key, 'isFavouriteNeeded' : False}
-reports = [57, #Devices_by_response_time
+reports = [4812, #Devices_by_response_time
            52, #Daily_devices_availability
            5401 #Inventario de equipos por servicio
 ]
 today = datetime.now().date()
 engine =create_engine(get_engine())
 
-start_date= datetime(2026,1,1)
+start_date= datetime(2026,6,30)
 end_date= start_date + timedelta(days=1)
-now= datetime(2026,6,30)
+now= datetime(2026,7,1)
 
 
 def get_latency_data(start, end):
@@ -45,6 +46,7 @@ def get_latency_data(start, end):
             method='multi',
             chunksize=1000
         )
+        time.sleep(3)
 
         return 'Latency data inserted OK'
 
@@ -77,6 +79,7 @@ def get_inventory_data(start, end):
             method='multi',
             chunksize=1000
         )
+        time.sleep(3)
 
         return 'Inventory data inserted OK'
 
@@ -114,6 +117,7 @@ def get_availability_data(start, end):
             method='multi',
             chunksize=1000
         )
+        time.sleep(3)
 
         return 'Availability data inserted OK'
 
@@ -125,8 +129,8 @@ while start_date < now:
     inicio = start_date.strftime("%Y-%m-%d")
     fin = end_date.strftime("%Y-%m-%d")
     print(get_latency_data(inicio, fin), start_date, end_date)
-    print(get_availability_data(inicio, fin), start_date, end_date)
-    print(get_inventory_data(inicio, fin), start_date, end_date)
+    #print(get_availability_data(inicio, fin), start_date, end_date)
+    #print(get_inventory_data(inicio, fin), start_date, end_date)
 
     start_date = start_date + timedelta(days=1)
     end_date = start_date + timedelta(days=1)
