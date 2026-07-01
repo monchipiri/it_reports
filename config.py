@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     postgres_password: str = Field(alias="POSTGRES_PASSWORD")
 
     class Config:
-        env_file = ".env"
+        env_file = "./src/.env"
         extra = "ignore"
 
 
